@@ -1,0 +1,1 @@
+self.HANIMELI_FIREBASE_CONFIG = {};

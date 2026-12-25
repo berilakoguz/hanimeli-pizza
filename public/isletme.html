@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#120d0b">
+  <title>Hanımeli Pizza İşletme Paneli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/isletme.css?v=12">
+  <style>
+    #loginScreen,#dashboard{display:none}
+    #authLoading{min-height:100vh;display:grid;place-items:center;background:#100c0a;color:#fff;font-family:DM Sans,sans-serif}
+  </style>
+</head>
+<body>
+  <div id="authLoading"><div>Giriş kontrol ediliyor…</div></div>
+
+  <section class="loginScreen" id="loginScreen" style="display:none">
+    <div class="loginCard">
+      <img src="/assets/logo.png" alt="Hanımeli Pizza">
+      <h1>İşletme Girişi</h1>
+      <p>Sipariş ve rezervasyonları takip etmek için giriş yapın.</p>
+      <form id="loginForm">
+        <label>E-posta<input type="email" name="email" required autocomplete="username" placeholder="shop@example.com"></label>
+        <label>Şifre<input type="password" name="password" required autocomplete="current-password" placeholder="••••••••"></label>
+        <button type="submit" id="loginBtn">Giriş Yap</button>
+      </form>
+      <div id="loginError" class="error"></div>
+    </div>
+  </section>
+
+  <main class="dashboard" id="dashboard" style="display:none">
+    <header>
+      <div class="brand"><img src="/assets/logo.png" alt=""><div><b>Hanımeli Pizza</b><span>İşletme Paneli</span></div></div>
+      <div class="headerActions"><button id="notificationBtn">Bildirimleri Aç</button><button id="logoutBtn" class="secondary">Çıkış</button></div>
+    </header>
+    <section class="stats">
+      <article><span>Yeni Sipariş</span><b id="newOrderCount">0</b></article>
+      <article><span>Bugünkü Ciro</span><b id="todayRevenue">0 TL</b></article>
+      <article><span>Yeni Rezervasyon</span><b id="newReservationCount">0</b></article>
+    </section>
+    <nav class="tabs"><button class="active" data-tab="orders">Siparişler</button><button data-tab="reservations">Rezervasyonlar</button></nav>
+    <section id="ordersPanel" class="panel"><div id="ordersList" class="cards"></div></section>
+    <section id="reservationsPanel" class="panel" style="display:none"><div id="reservationsList" class="cards"></div></section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+  <script src="/firebase-config.js?v=12"></script>
+  <script src="/isletme.js?v=12"></script>
+</body></html>

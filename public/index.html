@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hanımeli Pizza | Elmalı</title>
+  <meta name="description" content="Hanımeli Pizza Elmalı — online sipariş, masa rezervasyonu ve bol malzemeli pizza çeşitleri.">
+  <meta name="theme-color" content="#120d0b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="siteHeader">
+    <a class="brand" href="#home">
+      <img src="/assets/logo.png" alt="Hanımeli Pizza logosu">
+      <div><strong>Hanımeli Pizza</strong><span>ELMALI · ANTALYA</span></div>
+    </a>
+    <nav id="nav">
+      <a href="#menu">Menü</a>
+      <a href="#reservation">Rezervasyon</a>
+      <a href="#order">Telefonla Sipariş</a>
+      <a href="#order" class="navCta">Online Sipariş</a>
+    </nav>
+    <button id="menuToggle" class="menuToggle" aria-label="Menüyü aç">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="heroShade"></div>
+      <div class="heroCopy reveal">
+        <div class="kicker">ELMALI’NIN BOL MALZEMELİ LEZZETİ</div>
+        <h1>Pizza yalnızca yemek değil, <em>keyifli bir an.</em></h1>
+        <p>Menüyü inceleyin, ürünleri sepete ekleyin ve siparişinizi birkaç adımda tamamlayın. Siparişiniz doğrudan işletmeye iletilir.</p>
+        <div class="heroButtons">
+          <a class="button primary" href="#menu">Menüyü Keşfet</a>
+          <a class="button secondary" href="#order">Hemen Sipariş Ver</a>
+        </div>
+        <div class="trustRow">
+          <span>✓ Günlük hazırlık</span>
+          <span>✓ Bol malzeme</span>
+          <span>✓ Güvenli sipariş</span>
+        </div>
+      </div>
+      <div class="heroLogo reveal">
+        <div class="logoGlow"></div>
+        <img src="/assets/logo.png" alt="Hanımeli Pizza">
+      </div>
+      <a class="scrollCue" href="#menu"><span></span>Menüye in</a>
+    </section>
+
+    <section class="marquee" aria-label="Hanımeli Pizza özellikleri">
+      <div class="marqueeTrack">
+        <span>BOL MALZEME</span><i>•</i><span>TAZE HAMUR</span><i>•</i><span>HIZLI SİPARİŞ</span><i>•</i><span>HANIMELİ ÖZENİ</span><i>•</i>
+        <span>BOL MALZEME</span><i>•</i><span>TAZE HAMUR</span><i>•</i><span>HIZLI SİPARİŞ</span><i>•</i><span>HANIMELİ ÖZENİ</span><i>•</i>
+      </div>
+    </section>
+
+    <section class="section menuSection" id="menu">
+      <div class="sectionHead reveal">
+        <div><div class="kicker">MENÜMÜZ</div><h2>Gerçek ürünler, gerçek lezzet.</h2></div>
+        <p>Bu sürümde menüdeki tüm ürünler eklendi, ürün kartlarında gerçekçi fotoğraflar kullanıldı ve rezervasyon bölümü sadeleştirilip düzeltildi.</p>
+      </div>
+      <div class="categoryBar" id="categoryBar"></div>
+      <div class="productGrid" id="productGrid"></div>
+    </section>
+
+
+    <section class="orderZone section" id="order">
+      <div class="orderIntro reveal">
+        <div class="kicker light">ONLINE SİPARİŞ</div>
+        <h2>Sepetini oluştur, siparişini tamamla.</h2>
+        <p>Müşteri işletme cep numaralarını görmez. Sipariş tamamlandığında bilgiler güvenli biçimde sunucuya gider ve işletme telefonlarına otomatik bildirim gönderilir.</p>
+        <a href="#order" class="phoneOrder">
+          <small>Telefonla sipariş</small>
+          <strong>Demo</strong>
+        </a>
+      </div>
+
+      <div class="checkout reveal">
+        <div class="checkoutTop">
+          <div><span>Sepetim</span><small id="cartCountText">0 ürün</small></div>
+          <button id="clearCart" type="button">Sepeti temizle</button>
+        </div>
+        <div id="cartItems" class="cartItems">
+          <div class="emptyCart">Henüz ürün eklemediniz.</div>
+        </div>
+        <div class="summary">
+          <div><span>Ara toplam</span><strong id="subtotal">0 TL</strong></div>
+          <div><span>Teslimat</span><strong>İşletme onayıyla</strong></div>
+          <div class="grand"><span>Toplam</span><strong id="grandTotal">0 TL</strong></div>
+        </div>
+
+        <form id="orderForm">
+          <div class="formGrid">
+            <label>Ad Soyad<input name="name" required placeholder="Adınız ve soyadınız"></label>
+            <label>Telefon<input name="phone" required inputmode="tel" placeholder="05XX XXX XX XX"></label>
+          </div>
+          <label>Adres<textarea name="address" required rows="3" placeholder="Mahalle, sokak, bina ve daire bilgisi"></textarea></label>
+          <div class="formGrid">
+            <label>Teslimat
+              <select name="delivery"><option>Adrese teslim</option><option>Gel-al</option></select>
+            </label>
+            <label>Ödeme
+              <select name="payment"><option>Kapıda nakit</option><option>Kapıda kart</option></select>
+            </label>
+          </div>
+          <label>Sipariş Notu<textarea name="note" rows="2" placeholder="Soğansız, ekstra pişmiş vb."></textarea></label>
+          <button class="button primary full" type="submit" id="orderSubmit">Siparişi Tamamla</button>
+          <p class="secureNote">🔒 Sipariş bilgileriniz yalnızca işletmeye iletilir.</p>
+        </form>
+        <div class="resultBox" id="orderResult" hidden></div>
+      </div>
+    </section>
+
+    <section class="section reservation" id="reservation">
+      <div class="sectionHead reveal">
+        <div>
+          <div class="kicker">MASA REZERVASYONU</div>
+          <h2>Masanız hazır olsun.</h2>
+        </div>
+        <p>Tarih, saat ve kişi sayısını seçin. Talebiniz işletme cep numaraları müşteriye gösterilmeden otomatik olarak iletilir.</p>
+      </div>
+
+      <div class="reservationLayout">
+        <div class="reservationInfo reveal">
+          <img src="/assets/logo.png" alt="Hanımeli Pizza">
+          <h3>Rezervasyon talebi</h3>
+          <p>Talebiniz işletmeye ulaştıktan sonra uygunluk kontrol edilir. Kesinleştiğinde sizinle telefon üzerinden iletişime geçilir.</p>
+          <div class="reservationFacts">
+            <span>✓ Hızlı bildirim</span>
+            <span>✓ Gizli işletme numaraları</span>
+            <span>✓ Otomatik kayıt</span>
+          </div>
+        </div>
+
+        <form id="reservationForm" class="reservationForm reveal">
+          <div class="formGrid">
+            <label>Ad Soyad<input name="name" required placeholder="Adınız ve soyadınız"></label>
+            <label>Telefon<input name="phone" required inputmode="tel" placeholder="05XX XXX XX XX"></label>
+          </div>
+          <div class="formGrid three">
+            <label>Tarih<input type="date" name="date" required></label>
+            <label>Saat<input type="time" name="time" required></label>
+            <label>Kişi Sayısı<input type="number" name="guests" min="1" max="30" value="2" required></label>
+          </div>
+          <label>Rezervasyon Notu<textarea name="note" rows="3" placeholder="Doğum günü, çocuk sandalyesi veya özel isteğiniz"></textarea></label>
+          <button class="button primary full" type="submit" id="reservationSubmit">Rezervasyon Talebi Gönder</button>
+          <p class="secureNote">🔒 Bilgileriniz yalnızca Hanımeli Pizza’ya iletilir.</p>
+          <div class="resultBox" id="reservationResult" hidden></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footerBrand">
+      <img src="/assets/logo.png" alt="Hanımeli Pizza">
+      <div><strong>Hanımeli Pizza</strong><span>Elmalı / Antalya</span></div>
+    </div>
+    <div><b>Sipariş</b><a href="#order">Demo</a><a href="#order">Online sipariş</a></div>
+    <div><b>Hızlı Menü</b><a href="#menu">Menü</a><a href="#order">Online sipariş</a><a href="#reservation">Rezervasyon</a></div>
+    <div><b>Hanımeli</b><p>Bol malzemeli, sıcak ve samimi lezzet.</p><a class="staffLink" href="/isletme.html">İşletme Girişi</a></div>
+  </footer>
+
+  <button class="floatingCart" id="floatingCart" hidden>
+    <span>Sepete Git</span><b id="floatingCount">0</b><strong id="floatingTotal">0 TL</strong>
+  </button>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/firebase-config.js"></script>
+  <script src="/firebase-client.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
